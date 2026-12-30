@@ -1,0 +1,136 @@
+// ---------------------------------------------------------------------------
+// Material Design 3 — base host layout and chrome (mobile-first)
+// ---------------------------------------------------------------------------
+
+@use 'mixins' as m;
+
+/// Host element root. Colour roles + primitives are applied in `main.scss`.
+:host {
+  display: block;
+  box-sizing: border-box;
+  font-family: var(--md-font-family);
+  color: var(--md-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Brand header */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: center;
+    margin-bottom: 1.35rem;
+    animation: md-fade-slide-up var(--md-motion-duration-medium2)
+      var(--md-motion-easing-emphasized-decelerate) both;
+  }
+
+  .brand img {
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--md-shape-corner-s);
+    object-fit: contain;
+  }
+
+  .brand .fallback-logo {
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--md-shape-corner-s);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: var(--md-headline-small-size);
+    line-height: 32px;
+    font-weight: 650;
+    letter-spacing: var(--md-tracking-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .brand p {
+    margin: 0;
+    font-size: var(--md-label-medium-size);
+    line-height: 1.45;
+    color: var(--md-on-surface-variant);
+  }
+
+  /* Footer copy from branding */
+  .footer {
+    margin-top: 1.15rem;
+    text-align: center;
+    font-size: var(--md-label-medium-size);
+    color: var(--md-on-surface-variant);
+    line-height: 1.5;
+  }
+
+  /* Spinner / busy indicator */
+  .spinner {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklab, var(--md-primary) 30%, transparent);
+    border-top-color: var(--md-primary);
+    animation: md-spin var(--md-motion-duration-long1) linear infinite;
+  }
+
+  /* Status banners */
+  .banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: var(--md-label-medium-size);
+    line-height: 1.45;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--md-shape-corner-m);
+    border: 1px solid var(--md-outline-variant);
+    margin-bottom: 0.9rem;
+    animation: md-fade-slide-up var(--md-motion-duration-short4)
+      var(--md-motion-easing-emphasized-decelerate) both;
+  }
+
+  .banner svg {
+    flex: none;
+    margin-top: 0.1rem;
+  }
+
+  .banner.error {
+    color: var(--md-on-error-container);
+    background: var(--md-error-container);
+    border-color: color-mix(in oklab, var(--md-error) 36%, transparent);
+  }
+
+  .banner.success {
+    color: var(--md-on-success-container);
+    background: var(--md-success-container);
+    border-color: color-mix(in oklab, var(--md-success) 36%, transparent);
+  }
+
+  .banner.info {
+    color: var(--md-on-surface-variant);
+    background: var(--md-surface-container-high);
+  }
+
+  @include m.reduced-motion {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

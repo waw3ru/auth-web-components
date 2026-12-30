@@ -1,0 +1,33 @@
+// ---------------------------------------------------------------------------
+// Material Design 3 — entry point for the Web Component styles.
+// Mobile-first: base rules target compact (<600px) screens; `from-medium`
+// (≥600px) and `from-expanded` (≥840px) mixins layer larger layouts on top.
+// ---------------------------------------------------------------------------
+
+@use 'tokens' as t;
+@use 'palette' as p;
+@use 'motion';
+@use 'base';
+@use 'card';
+@use 'otp';
+
+// Host primitives + light roles are the default...
+:host {
+  @include t.primitives;
+  @include p.light-roles;
+  color-scheme: light;
+}
+
+// ...unless the host asks for dark explicitly,
+// or the OS is dark and the host hasn't pinned light.
+:host([theme='dark']) {
+  @include p.dark-roles;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host(:not([theme='light'])) {
+    @include p.dark-roles;
+    color-scheme: dark;
+  }
+}

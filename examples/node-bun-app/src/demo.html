@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-auth-url="http://localhost:3000">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>Node / Bun example — white-labeled auth</title>
+    <link rel="stylesheet" href="/demo.css" />
+    
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="brand-lockup">
+        <h1>Node / Bun example</h1>
+        <p class="muted">Protected <code>/api/me</code> behind the white-labeled Web Components.</p>
+      </div>
+      <button class="icon-btn" type="button" data-theme-toggle data-state="light" aria-label="Switch color scheme"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </header>
+
+    <nav>
+      <a href="http://localhost:3000/demo" aria-label="Auth server demo"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span class="nav-label">Auth server demo</span></a><a href="http://localhost:3000/api/config/branding" aria-label="Branding JSON"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg><span class="nav-label">Branding JSON</span></a><a href="/health" aria-label="App health"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg><span class="nav-label">App health</span></a>
+    </nav>
+
+    <main>
+      <!-- White-labeled sign-in: branding, copy and tabs come from the auth
+           server, so this page ships no auth UI of its own. -->
+      <auth-sign-in
+        id="sign-in"
+        base-url="http://localhost:3000"
+        redirect-to="/"
+        forgot-password-url="http://localhost:3000/demo?view=forgot"
+      ></auth-sign-in>
+
+      
+
+      <section class="panel hidden" id="me-panel" data-testid="me-panel">
+        <h2>Protected API — <code>GET /api/me</code></h2>
+        <pre id="me-out" data-testid="me-out">—</pre>
+        <div class="row">
+          <button id="call-session" data-testid="call-session" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 17h.01"></path><path d="M11.496 2c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368.713.713 0 0 1 .758.757 4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918 10 10 0 0 1 11.496 2"></path><path d="M12 12h.01"></path><path d="M16 16h.01"></path><path d="M16 3h.01"></path><path d="M21 4h.01"></path><path d="M21 8h.01"></path><path d="M7 14h.01"></path><path d="M9 8h.01"></path></svg><span>Call with session cookie</span></button>
+        <button id="call-jwt" data-testid="call-jwt" class="secondary" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Call with bearer JWT</span></button>
+        <button id="sign-out" data-testid="sign-out" class="secondary" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg><span>Sign out</span></button>
+        </div>
+      </section>
+      
+    </main>
+
+    <script src="/sw-register.js" defer></script>
+    <script type="module" src="/demo.js"></script>
+  </body>
+</html>

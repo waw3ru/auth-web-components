@@ -1,0 +1,420 @@
+// ---------------------------------------------------------------------------
+// Shared demo-page styles — Material Design 3, mobile-first.
+//
+// One SCSS source compiled to `demo.css` beside every demo page
+// (`npm run build:demos`). Light is the default scheme; dark follows the OS
+// via `prefers-color-scheme` unless `[data-theme]` pins a scheme — the demo
+// JS toggles that attribute (and mirrors it onto the Web Components).
+// ---------------------------------------------------------------------------
+
+$m3-easing: cubic-bezier(0.2, 0, 0, 1);
+$m3-easing-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+@mixin light-scheme {
+  color-scheme: light;
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --primary-container: #e0e0ff;
+  --on-primary-container: #1a1660;
+  --surface: #fffbfe;
+  --surface-container-lowest: #ffffff;
+  --surface-container: #f3edf7;
+  --surface-container-high: #ece6f0;
+  --on-surface: #1b1b1f;
+  --on-surface-variant: #44474f;
+  --outline: #74777f;
+  --outline-variant: #c4c6d0;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --code-bg: #ece6f0;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.12);
+}
+
+@mixin dark-scheme {
+  color-scheme: dark;
+  --primary: color-mix(in oklab, #4f46e5 62%, #ffffff);
+  --on-primary: color-mix(in oklab, #4f46e5 34%, #000000);
+  --primary-container: color-mix(in oklab, #4f46e5 56%, #000000);
+  --on-primary-container: color-mix(in oklab, #4f46e5 28%, #ffffff);
+  --surface: #0b1020;
+  --surface-container-lowest: #070b17;
+  --surface-container: #121a33;
+  --surface-container-high: #1b2749;
+  --on-surface: #e8ecf8;
+  --on-surface-variant: #aab4d4;
+  --outline: #8b94b3;
+  --outline-variant: #333d63;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --code-bg: #070b17;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+:root {
+  @include light-scheme;
+  --radius: 14px;
+  --font: 'Roboto', 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  @include dark-scheme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-scheme;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes theme-swap {
+  from {
+    transform: rotate(-90deg) scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  // Compact first; roomier from the medium (≥600px) size class up.
+  padding: 1rem 1rem 2rem;
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--on-surface);
+  transition: background 0.3s $m3-easing, color 0.3s $m3-easing;
+
+  @media (min-width: 600px) {
+    padding: 2.5rem 1rem 3rem;
+    gap: 1.5rem;
+  }
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.page-header {
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  animation: page-rise 0.45s $m3-easing-out both;
+}
+
+.brand-lockup {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-lockup img,
+.page-header img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+h1 {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--surface-container-high);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+
+/* Icon-only theme toggle (sun / moon swap on toggle) */
+.icon-btn {
+  appearance: none;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition:
+    background 0.2s $m3-easing,
+    color 0.2s $m3-easing,
+    transform 0.15s $m3-easing;
+
+  &:hover {
+    color: var(--on-surface);
+    background: var(--surface-container);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  svg {
+    animation: theme-swap 0.35s $m3-easing-out both;
+  }
+
+  .icon-moon {
+    display: none;
+  }
+
+  &[data-state='light'] .icon-sun {
+    display: none;
+  }
+
+  &[data-state='light'] .icon-moon {
+    display: block;
+  }
+}
+
+/* Navigation chips — icon + label, icon-only when labels would not fit */
+nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 28rem;
+  animation: page-rise 0.45s $m3-easing-out 0.06s both;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    color: var(--primary);
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition:
+      background 0.2s $m3-easing,
+      border-color 0.2s $m3-easing,
+      transform 0.15s $m3-easing;
+    box-shadow: var(--shadow);
+
+    &:hover {
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  @media (max-width: 519px) {
+    .nav-label {
+      display: none;
+    }
+
+    a {
+      padding: 0.5rem 0.7rem;
+    }
+  }
+}
+
+/* The Web Component widget itself takes the full column width */
+auth-sign-in,
+auth-forgot-password,
+auth-reset-password,
+auth-otp-verify {
+  width: 100%;
+  animation: page-rise 0.5s $m3-easing-out 0.12s both;
+}
+
+.panel,
+#demo-session {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.35rem;
+  box-shadow: var(--shadow);
+  animation: page-rise 0.45s $m3-easing-out both;
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  pre {
+    margin: 0 0 0.9rem;
+    padding: 0.75rem;
+    background: var(--code-bg);
+    color: var(--on-surface);
+    border-radius: 8px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    overflow: auto;
+    max-height: 14rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    transition: opacity 0.2s $m3-easing;
+  }
+
+  // htmx dims the target while a fragment is in flight.
+  pre.htmx-swapping {
+    opacity: 0.35;
+  }
+}
+
+#demo-session {
+  text-align: center;
+
+  h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    word-break: break-all;
+  }
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  @media (min-width: 600px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+button,
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  background: var(--primary);
+  color: var(--on-primary);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition:
+    filter 0.2s $m3-easing,
+    background 0.2s $m3-easing,
+    border-color 0.2s $m3-easing,
+    transform 0.15s $m3-easing,
+    opacity 0.2s $m3-easing;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  &.secondary {
+    background: transparent;
+    color: var(--on-surface);
+    border-color: var(--outline-variant);
+    box-shadow: none;
+
+    &:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

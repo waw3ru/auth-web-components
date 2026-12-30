@@ -1,0 +1,15 @@
+{
+  "name": "@tests/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright (headless) E2E + verification suite for the white-labeled auth platform.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report playwright-report",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

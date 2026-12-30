@@ -1,0 +1,97 @@
+// ---------------------------------------------------------------------------
+// Material Design 3 — reusable style mixins
+// ---------------------------------------------------------------------------
+
+/// Material state layer: an overlay that fades in on hover / focus / press.
+/// `$color` is the layer colour (usually the content colour).
+@mixin state-layer($color: currentColor, $radius: inherit) {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+    background-color: $color;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--md-motion-duration-short4) var(--md-motion-easing-standard);
+  }
+
+  &:hover::after {
+    opacity: var(--md-state-hover);
+  }
+
+  &:focus-visible::after {
+    opacity: var(--md-state-focus);
+  }
+
+  &:active::after {
+    opacity: var(--md-state-pressed);
+  }
+}
+
+/// Material focus indicator.
+@mixin focus-ring($width: 3px, $offset: 2px) {
+  &:focus-visible {
+    outline: $width solid var(--md-primary);
+    outline-offset: $offset;
+  }
+}
+
+/// Drop shadow for a given elevation level (0–4).
+@mixin elevated($level: 1) {
+  box-shadow: var(--md-elevation-#{$level});
+}
+
+/// Hides scrollbars while keeping the scroll (used by the mobile tab row).
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/// Material 3 "medium" window size class (≥ 600px).
+@mixin from-medium {
+  @media (min-width: 600px) {
+    @content;
+  }
+}
+
+/// Material 3 "expanded" window size class (≥ 840px).
+@mixin from-expanded {
+  @media (min-width: 840px) {
+    @content;
+  }
+}
+
+/// Narrow phones (< 420px) — where tab labels are dropped for icons.
+@mixin below-label-breakpoint {
+  @media (max-width: 419.98px) {
+    @content;
+  }
+}
+
+/// Users who asked for less motion get none of ours.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// Standard Material entrance: rise + fade, using the emphasized curve.
+@mixin enter($distance: 16px, $duration: var(--md-motion-duration-long2)) {
+  animation: md-rise var(--md-motion-duration-long2) var(--md-motion-easing-emphasized-decelerate) both;
+
+  @if $distance != 16px {
+    --_enter-distance: #{$distance};
+  }
+
+  @if $duration != var(--md-motion-duration-long2) {
+    animation-duration: #{$duration};
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@auth/ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "White-labeled, framework-agnostic authentication Web Components (Lit + Lucide) compiled to a single ESM and UMD bundle.",
+  "type": "module",
+  "main": "dist/auth-ui.umd.cjs",
+  "module": "dist/auth-ui.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/auth-ui.js",
+      "require": "./dist/auth-ui.umd.cjs",
+      "default": "./dist/auth-ui.js"
+    },
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "dev": "vite build --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "lucide": "^1.96.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9"
+  }
+}

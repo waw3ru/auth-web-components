@@ -1,0 +1,119 @@
+// ---------------------------------------------------------------------------
+// Material Design 3 — colour roles
+//
+// Every role is derived from the white-label seed (`--auth-primary`) plus the
+// tenant's neutral (`--auth-bg` / `--auth-surface` / `--auth-text`), so a
+// re-brand changes the whole Material palette without a rebuild.
+//
+// Two mixins are emitted onto `:host`:
+//   • light-roles  — the default
+//   • dark-roles   — `:host([theme='dark'])`, and `:host([theme='system'])`
+//                    while the OS reports `prefers-color-scheme: dark`
+// ---------------------------------------------------------------------------
+
+/// Material 3 light colour roles.
+@mixin light-roles {
+  --md-primary: var(--auth-primary, #4f46e5);
+  --md-on-primary: #ffffff;
+  --md-primary-container: color-mix(in oklab, var(--md-primary) 26%, #fffdfb);
+  --md-on-primary-container: color-mix(in oklab, var(--md-primary) 76%, #0a0a0f);
+
+  --md-secondary: color-mix(in oklab, var(--md-primary) 24%, #5b5b66);
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: color-mix(in oklab, var(--md-primary) 14%, #e8e7ee);
+  --md-on-secondary-container: color-mix(in oklab, var(--md-primary) 58%, #191922);
+
+  --md-tertiary: color-mix(in oklab, var(--md-primary) 45%, #7a5900);
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: color-mix(in oklab, var(--md-primary) 16%, #ffdea1);
+  --md-on-tertiary-container: color-mix(in oklab, var(--md-primary) 45%, #261a00);
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  --md-success: #146c2e;
+  --md-on-success: #ffffff;
+  --md-success-container: color-mix(in oklab, var(--md-success) 18%, #ffffff);
+  --md-on-success-container: color-mix(in oklab, var(--md-success) 72%, #00210a);
+
+  --md-surface: color-mix(in oklab, var(--md-primary) 2%, #fffdfb);
+  --md-surface-dim: color-mix(in oklab, var(--md-primary) 6%, #ded8e1);
+  --md-surface-bright: #fffdfb;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: color-mix(in oklab, var(--md-primary) 4%, #f7f2fa);
+  --md-surface-container: color-mix(in oklab, var(--md-primary) 7%, #f3edf7);
+  --md-surface-container-high: color-mix(in oklab, var(--md-primary) 10%, #ece6f0);
+  --md-surface-container-highest: color-mix(in oklab, var(--md-primary) 13%, #e6e0e9);
+
+  --md-on-surface: color-mix(in oklab, var(--md-primary) 8%, #1b1b1f);
+  --md-on-surface-variant: color-mix(in oklab, var(--md-primary) 6%, #44474f);
+  --md-inverse-surface: color-mix(in oklab, var(--md-primary) 14%, #303034);
+  --md-inverse-on-surface: color-mix(in oklab, var(--md-primary) 4%, #f5eff7);
+  --md-inverse-primary: color-mix(in oklab, var(--md-primary) 68%, #ffffff);
+
+  --md-outline: color-mix(in oklab, var(--md-primary) 8%, #74777f);
+  --md-outline-variant: color-mix(in oklab, var(--md-primary) 6%, #c4c6d0);
+
+  --md-scrim: #000000;
+  --md-shadow: #000000;
+
+  // Legacy aliases. `--auth-error` / `--auth-success` are intentionally 
+  // redefined here because `designTokens` does NOT write them as inline styles,
+  // so these give external consumers predictable values.
+  --auth-error: var(--md-error);
+  --auth-success: var(--md-success);
+}
+
+/// Material 3 dark colour roles.
+@mixin dark-roles {
+  --md-primary: color-mix(in oklab, var(--auth-primary, #4f46e5) 62%, #ffffff);
+  --md-on-primary: color-mix(in oklab, var(--auth-primary, #4f46e5) 34%, #000000);
+  --md-primary-container: color-mix(in oklab, var(--auth-primary, #4f46e5) 56%, #000000);
+  --md-on-primary-container: color-mix(in oklab, var(--auth-primary, #4f46e5) 28%, #ffffff);
+
+  --md-secondary: color-mix(in oklab, var(--auth-primary, #4f46e5) 40%, #c8c5d6);
+  --md-on-secondary: color-mix(in oklab, var(--auth-primary, #4f46e5) 30%, #000000);
+  --md-secondary-container: color-mix(in oklab, var(--auth-primary, #4f46e5) 44%, #14141c);
+  --md-on-secondary-container: color-mix(in oklab, var(--auth-primary, #4f46e5) 24%, #ffffff);
+
+  --md-tertiary: color-mix(in oklab, var(--auth-primary, #4f46e5) 35%, #efbd72);
+  --md-on-tertiary: color-mix(in oklab, var(--auth-primary, #4f46e5) 30%, #000000);
+  --md-tertiary-container: color-mix(in oklab, var(--auth-primary, #4f46e5) 42%, #241a00);
+  --md-on-tertiary-container: color-mix(in oklab, var(--auth-primary, #4f46e5) 24%, #ffffff);
+
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+
+  --md-success: #75db8d;
+  --md-on-success: #052f11;
+  --md-success-container: color-mix(in oklab, var(--md-success) 34%, #000000);
+  --md-on-success-container: color-mix(in oklab, var(--md-success) 30%, #ffffff);
+
+  --md-surface: color-mix(in oklab, var(--auth-primary, #4f46e5) 5%, var(--auth-bg, #0b1020));
+  --md-surface-dim: var(--auth-bg, #0b1020);
+  --md-surface-bright: color-mix(in oklab, var(--auth-bg, #0b1020) 78%, #ffffff);
+  --md-surface-container-lowest: color-mix(in oklab, var(--auth-bg, #0b1020) 72%, #000000);
+  --md-surface-container-low: color-mix(in oklab, var(--auth-bg, #0b1020) 88%, var(--auth-surface, #121a33));
+  --md-surface-container: var(--auth-surface, #121a33);
+  --md-surface-container-high: color-mix(in oklab, var(--auth-surface, #121a33) 90%, #ffffff);
+  --md-surface-container-highest: color-mix(in oklab, var(--auth-surface, #121a33) 80%, #ffffff);
+
+  --md-on-surface: var(--auth-text, #e8ecf8);
+  --md-on-surface-variant: color-mix(in oklab, var(--auth-muted, #93a0c2) 78%, var(--auth-text, #e8ecf8));
+  --md-inverse-surface: color-mix(in oklab, var(--auth-text, #e8ecf8) 22%, #05050a);
+  --md-inverse-on-surface: color-mix(in oklab, var(--auth-bg, #0b1020) 24%, #ffffff);
+  --md-inverse-primary: var(--auth-primary, #4f46e5);
+
+  --md-outline: color-mix(in oklab, var(--auth-muted, #93a0c2) 58%, var(--auth-surface, #121a33));
+  --md-outline-variant: color-mix(in oklab, var(--auth-muted, #93a0c2) 34%, var(--auth-surface, #121a33));
+
+  --md-scrim: #000000;
+  --md-shadow: #000000;
+
+  --auth-error: var(--md-error);
+  --auth-success: var(--md-success);
+}

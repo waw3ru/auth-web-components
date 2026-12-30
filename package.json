@@ -1,0 +1,42 @@
+{
+  "name": "better-auth-white-label",
+  "version": "1.0.0",
+  "private": true,
+  "description": "White-labeled authentication platform powered by Better Auth: framework-agnostic Web Components, PostgreSQL/SQLite, polyglot backend examples and headless Playwright E2E suite.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "examples/*",
+    "tests/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @auth/server",
+    "dev:sqlite": "npm run dev:sqlite -w @auth/server",
+    "dev:postgres": "npm run dev:postgres -w @auth/server",
+    "build": "npm run build -w @auth/ui && npm run build -w @auth/server",
+    "build:ui": "npm run build -w @auth/ui",
+    "build:server": "npm run build -w @auth/server",
+    "setup:db": "npm run setup:db -w @auth/server",
+    "setup:db:sqlite": "npm run setup:db:sqlite -w @auth/server",
+    "setup:db:postgres": "npm run setup:db:postgres -w @auth/server",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "test:e2e:ui": "playwright test --config tests/e2e/playwright.config.ts --ui",
+    "start:node-app": "npm run start -w @example/node-bun-app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:demos": "node scripts/build-demos.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "sass": "^1.109.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.28.2": true,
+    "@parcel/watcher": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@example/node-bun-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Example protected API + demo frontend (Node.js or Bun) consuming the white-labeled auth Web Components.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "start:bun": "bun src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@auth/server": "*",
+    "better-auth": "^1.7.32",
+    "dotenv": "^16.6.1",
+    "jose": "^6.2.3",
+    "tsx": "^4.20.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.9.3"
+  }
+}
